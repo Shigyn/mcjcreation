@@ -55,6 +55,12 @@ a { color: inherit; }
 
 /* Hero */
 .hero { background: var(--acier); color: #fff; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(44px, 7vw, 96px) var(--bord) clamp(52px, 7vw, 96px); background-image: linear-gradient(var(--rivet) 1px, transparent 1px), linear-gradient(90deg, var(--rivet) 1px, transparent 1px); background-size: 48px 48px; background-position: -1px -1px; }
+.hero { position: relative; overflow: hidden; }
+.hero > :not(.couture-fond) { position: relative; z-index: 1; }
+.couture-fond { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.couture-fil { fill: none; stroke: var(--jaune); stroke-width: 3; stroke-dasharray: 14 10; stroke-linecap: round; opacity: .55; vector-effect: non-scaling-stroke; }
+.couture-trace { fill: none; stroke: #fff; stroke-width: 40; stroke-dasharray: 1; stroke-dashoffset: 1; animation: coudre 3.2s .4s cubic-bezier(.45, 0, .25, 1) forwards; }
+@keyframes coudre { to { stroke-dashoffset: 0; } }
 .hero .etiquette-mono { color: var(--clair); }
 .hero h1 { font-size: clamp(2.7rem, 6.4vw, 5.6rem); margin: 18px 0 22px; font-weight: 900; }
 .hero h1 span { display: block; color: var(--jaune); }
@@ -66,7 +72,7 @@ a { color: inherit; }
 .panneau::before, .panneau::after { content: ''; position: absolute; width: 8px; height: 8px; border-radius: 50%; background: var(--rivet); top: 5px; }
 .panneau::before { left: 5px; } .panneau::after { right: 5px; }
 .panneau-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
-.panneau-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.18) brightness(.92); }
+.panneau-photo img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05); }
 .plateau { position: absolute; left: 0; right: 0; top: 0; height: 100%; background: linear-gradient(180deg, rgba(23, 25, 28, .0) 0%, rgba(246, 194, 28, .0) 92%, rgba(246, 194, 28, .55) 100%); transform: translateY(-100%); pointer-events: none; }
 .panneau.presse .plateau { animation: presser 2.4s cubic-bezier(.6, 0, .3, 1) forwards; }
 @keyframes presser { 0% { transform: translateY(-100%); } 35%, 62% { transform: translateY(-4%); } 100% { transform: translateY(-100%); } }
@@ -229,5 +235,6 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .revele { opacity: 1; transform: none; transition: none; }
   .panneau.presse .plateau { animation: none; }
+  .couture-trace { animation: none; stroke-dashoffset: 0; }
   .poste, .poste-photo img, .galerie img { transition: none; }
 }
