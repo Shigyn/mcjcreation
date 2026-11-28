@@ -1,4 +1,4 @@
-# MCJ Creation : genere les pages SEO a partir de index.html (en-tete, pied et sections reutilises),
+# MCJ my creations : genere les pages SEO a partir de index.html (en-tete, pied et sections reutilises),
 # plus sitemap.xml, robots.txt et 404.html.
 # Usage : python -I pages-seo.py   (relancer apres toute modification de index.html)
 import io, json, os, re
@@ -9,45 +9,45 @@ DOSSIER = '/mcjcreation/'       # chemin du site sur GitHub Pages (pour la page 
 APERCU = True                   # False a la mise en ligne : robots.txt ouvert
 
 # Ancres de l'accueil qui deviennent des pages dediees
-MENU = {'#personnalisation': 'personnalisation/', '#noel': 'noel/', '#marches': 'marches/'}
+MENU = {'#creations': 'creations/', '#restaurants': 'restaurants/', '#marches': 'marches/'}
 # Ancres qui restent sur l'accueil (depuis une sous-page : ../#ancre)
-ANCRES_ACCUEIL = ('#deco', '#realisations', '#contact', '#commande', '#pour-qui', '#faq')
-ETIQUETTE = 'etiquette-mono'
-CTA = '<a class="bouton bouton-jaune" href="tel:+33610627728">Appeler : 06 10 62 77 28</a>'
-BOUTON_404 = 'bouton bouton-jaune'
+ANCRES_ACCUEIL = ('#galerie', '#commande', '#faq', '#contact')
+ETIQUETTE = 'sur-titre'
+CTA = '<a class="bouton bouton-plein" href="https://www.instagram.com/m.c.j_my_creations/" target="_blank" rel="noopener">Écrire sur Instagram</a>'
+BOUTON_404 = 'bouton bouton-plein'
 
-FAQ_PERSO = [
-    ('Que peut-on personnaliser chez MCJ Création ?', 'Des t-shirts, sweats, maillots, gilets et casquettes (flocage et sublimation), des objets en bois, verre ou métal (impression UV), et des pièces cousues main comme les coussins, chemins de table ou chaussons.'),
-    ('Peut-on commander une seule pièce ?', 'Oui : un prénom sur un t-shirt ou une plaque de naissance unique, comme une série de maillots pour tout un club ou des casquettes pour une équipe.'),
-    ('Faut-il fournir le logo ?', 'Si vous l’avez, envoyez-le. Sinon, une photo ou une idée suffit : Christelle vous propose un rendu avec le prix avant de lancer la fabrication.'),
+FAQ_CREA = [
+    ('Que crée MCJ my créations ?', 'De la déco en résine (plateaux, vide-poches, porte-encens), des stylos et des figurines en résine, des pièces en bois flotté et résine lumineuse, des dessins encadrés et des jeux faits main.'),
+    ('Peut-on choisir les couleurs ?', 'Oui : sur commande, Christelle adapte les couleurs, les paillettes et les inclusions à votre idée ou à votre intérieur.'),
+    ('Est-ce que ça fait un bon cadeau ?', 'C’est même fait pour ça : chaque pièce est unique, et un stylo ou une figurine en résine se glisse facilement sous le sapin.'),
 ]
-FAQ_NOEL = [
-    ('Quels cadeaux de Noël personnalisés proposez-vous ?', 'Des boules de Noël au prénom, des chaussons, des calendriers de l’Avent en tissu, des serviettes et chemins de table, des dessous de verre, des mugs et des coussins de fête.'),
-    ('Quand faut-il commander pour Noël ?', 'Le plus tôt possible : chaque pièce est faite à la main. Contactez Christelle dès que vous avez votre idée.'),
-    ('Peut-on récupérer sa commande sur un marché ?', 'Oui : sur un marché, en main propre, ou par envoi.'),
+FAQ_RESTO = [
+    ('Qu’est-ce qu’une carte de réservation originale ?', 'Une carte « Réservé » posée sur la table, créée au nom et aux couleurs du restaurant au lieu d’un modèle standard : elle fait partie de la décoration.'),
+    ('Peut-on commander pour tout le restaurant ?', 'Oui, en petite ou en grande série. Un modèle vous est proposé avant de lancer la fabrication.'),
+    ('Dans quel secteur ?', 'Christelle est aux Pennes-Mirabeau et travaille avec les restaurants des Bouches-du-Rhône. Pour plus loin, écrivez-lui.'),
 ]
 FAQ_MARCHES = [
-    ('Où trouver MCJ Création ?', 'Sur les marchés de Noël, de créateurs et artisanaux du Var et des Bouches-du-Rhône. Les prochaines dates sont sur cette page et sur Instagram.'),
-    ('Que trouve-t-on sur le stand ?', 'De la déco faite main en résine et bois flotté, des dessins, des idées cadeaux personnalisées. On peut aussi y passer commande.'),
-    ('Vous organisez un marché ?', 'Contactez Christelle au 06 10 62 77 28 ou par e-mail à mcjcreation83@gmail.com.'),
+    ('Où trouver MCJ my créations ?', 'Sur les marchés de Noël et de créateurs des Bouches-du-Rhône : Trets, Meyreuil et alentours. Les prochaines dates sont sur cette page et sur Instagram.'),
+    ('Que trouve-t-on sur le stand ?', 'La déco en résine, le bois flotté, les stylos, les figurines et les dessins. On peut aussi y passer commande.'),
+    ('Vous organisez un marché ?', 'Écrivez à Christelle sur Instagram, @m.c.j_my_creations.'),
 ]
 
 PAGES = [
-    dict(chemin='personnalisation/', titre='Flocage, impression UV et couture personnalisés : t-shirts, maillots, casquettes | MCJ Création',
-         description='T-shirts et maillots floqués, casquettes et tenues pro au logo, prénoms pailletés, plaques de naissance imprimées sur bois : personnalisation à l’unité ou en série, Var et Bouches-du-Rhône.',
-         sur='Personnalisation', h1='Personnalisation textile et objets, à votre image',
-         intro='Un prénom, un logo, une photo : sur un t-shirt, une casquette, un gilet ou une plaque en bois, à l’unité ou pour toute une équipe.',
-         blocs=[('section', 'personnalisation', None), ('section', 'realisations', None), ('section', 'pour-qui', None)], faq=FAQ_PERSO, fil='Personnalisation'),
-    dict(chemin='noel/', titre='Cadeaux de Noël personnalisés : boules, chaussons, calendriers de l’Avent | MCJ Création',
-         description='Boules de Noël au prénom, chaussons, calendriers de l’Avent en tissu, chemins de table, dessous de verre, mugs et coussins : des cadeaux de Noël personnalisés, faits main.',
-         sur='Noël', h1='Cadeaux de Noël personnalisés, faits main',
-         intro='Un prénom, un message, une couleur : des cadeaux et une déco de fête qui ne ressemblent à aucun autre.',
-         blocs=[('section', 'noel', None), ('section', 'commande', None)], faq=FAQ_NOEL, fil='Noël'),
-    dict(chemin='marches/', titre='Mes prochains marchés de Noël et de créateurs | MCJ Création',
-         description='Les prochains marchés de MCJ Création dans le Var et les Bouches-du-Rhône : déco en résine et bois flotté, dessins, cadeaux personnalisés et commandes sur place.',
+    dict(chemin='creations/', titre='Déco en résine, stylos, figurines, bois flotté et dessins faits main | MCJ my créations',
+         description='Plateaux et porte-encens en résine, stylos et figurines en résine, bois flotté lumineux, dessins encadrés : des pièces uniques faites main aux Pennes-Mirabeau.',
+         sur='Créations', h1='Résine, bois flotté et dessins faits main',
+         intro='Chaque pièce est coulée, travaillée ou dessinée à la main, et ne se refait jamais tout à fait pareil.',
+         blocs=[('section', 'creations', None), ('section', 'galerie', None), ('section', 'commande', None)], faq=FAQ_CREA, fil='Créations'),
+    dict(chemin='restaurants/', titre='Cartes de réservation originales pour restaurants | MCJ my créations',
+         description='Des cartes « Réservé » originales, au nom et aux couleurs de votre restaurant, créées à la main aux Pennes-Mirabeau. En petite ou en grande série.',
+         sur='Restaurants', h1='Des cartes de réservation à l’image de votre restaurant',
+         intro='Une table réservée peut déjà raconter votre maison : au nom, aux couleurs et au style de votre établissement.',
+         blocs=[('section', 'restaurants', None), ('section', 'contact', None)], faq=FAQ_RESTO, fil='Restaurants'),
+    dict(chemin='marches/', titre='Mes prochains marchés de Noël et de créateurs | MCJ my créations',
+         description='Les prochains marchés de MCJ my créations dans les Bouches-du-Rhône : déco en résine, bois flotté, stylos, figurines et dessins, et commandes sur place.',
          sur='Mes marchés', h1='Retrouvez-moi sur les marchés',
-         intro='Venez voir les créations en vrai, et passer commande pour une personnalisation.',
-         blocs=[('section', 'marches', None), ('section', 'deco', None), ('section', 'contact', None)], faq=FAQ_MARCHES, fil='Mes marchés'),
+         intro='Venez voir les créations en vrai, les toucher, et passer commande.',
+         blocs=[('section', 'marches', None), ('section', 'contact', None)], faq=FAQ_MARCHES, fil='Mes marchés'),
 ]
 
 NL = '\n'
