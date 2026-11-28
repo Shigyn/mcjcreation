@@ -9,7 +9,7 @@ DOSSIER = '/mcjcreation/'       # chemin du site sur GitHub Pages (pour la page 
 APERCU = True                   # False a la mise en ligne : robots.txt ouvert
 
 # Ancres de l'accueil qui deviennent des pages dediees
-MENU = {'#creations': 'creations/', '#restaurants': 'restaurants/', '#marches': 'marches/'}
+MENU = {'#creations': 'creations/', '#cadeaux': 'idees-cadeaux/', '#restaurants': 'restaurants/', '#marches': 'marches/'}
 # Ancres qui restent sur l'accueil (depuis une sous-page : ../#ancre)
 ANCRES_ACCUEIL = ('#galerie', '#commande', '#faq', '#contact')
 ETIQUETTE = 'sur-titre'
@@ -31,6 +31,11 @@ FAQ_MARCHES = [
     ('Que trouve-t-on sur le stand ?', 'La déco en résine, le bois flotté, les stylos, les figurines et les dessins. On peut aussi y passer commande.'),
     ('Vous organisez un marché ?', 'Écrivez à Christelle sur Instagram, @m.c.j_my_creations.'),
 ]
+FAQ_CADEAUX = [
+    ('Quel cadeau fait main offrir pour Noël ?', 'Un stylo ou une figurine en résine pour un petit cadeau, un plateau ou un bouddha porte-encens pour la déco, une pièce en bois flotté ou un dessin encadré. Ou une pièce sur mesure aux couleurs de la personne.'),
+    ('Quand faut-il commander pour Noël ?', 'Le plus tôt possible : la résine demande quelques jours de séchage avant le démoulage et la finition.'),
+    ('Peut-on récupérer son cadeau sur un marché ?', 'Oui : sur un des marchés de Noël où Christelle tient un stand, en main propre aux Pennes-Mirabeau, ou par envoi.'),
+]
 
 PAGES = [
     dict(chemin='creations/', titre='Déco en résine, stylos, figurines, bois flotté et dessins faits main | MCJ my créations',
@@ -38,6 +43,11 @@ PAGES = [
          sur='Créations', h1='Résine, bois flotté et dessins faits main',
          intro='Chaque pièce est coulée, travaillée ou dessinée à la main, et ne se refait jamais tout à fait pareil.',
          blocs=[('section', 'creations', None), ('section', 'galerie', None), ('section', 'commande', None)], faq=FAQ_CREA, fil='Créations'),
+    dict(chemin='idees-cadeaux/', titre='Idées cadeaux faits main pour Noël : résine, bois flotté, dessins | MCJ my créations',
+         description='Idées cadeaux de Noël faits main près de Marseille et Aix : bouddha porte-encens, plateau et stylos en résine, bois flotté lumineux, figurines, dessins encadrés. Pièces uniques aux Pennes-Mirabeau.',
+         sur='Idées cadeaux', h1='Des idées cadeaux faites main, uniques',
+         intro='Pour Noël, un anniversaire ou juste pour faire plaisir : une pièce qui n’existe qu’une fois.',
+         blocs=[('section', 'cadeaux', None), ('section', 'galerie', None), ('section', 'commande', None)], faq=FAQ_CADEAUX, fil='Idées cadeaux'),
     dict(chemin='restaurants/', titre='Cartes de réservation originales pour restaurants | MCJ my créations',
          description='Des cartes « Réservé » originales, au nom et aux couleurs de votre restaurant, créées à la main aux Pennes-Mirabeau. En petite ou en grande série.',
          sur='Restaurants', h1='Des cartes de réservation à l’image de votre restaurant',
