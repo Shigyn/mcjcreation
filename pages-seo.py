@@ -11,10 +11,10 @@ APERCU = True                   # False a la mise en ligne : robots.txt ouvert
 # Ancres de l'accueil qui deviennent des pages dediees
 MENU = {'#personnalisation': 'personnalisation/', '#noel': 'noel/', '#marches': 'marches/'}
 # Ancres qui restent sur l'accueil (depuis une sous-page : ../#ancre)
-ANCRES_ACCUEIL = ('#deco', '#realisations', '#contact', '#commande', '#pour-qui')
-ETIQUETTE = 'sur-titre'
-CTA = '<a class="bouton bouton-or" href="tel:+33610627728">Appeler : 06 10 62 77 28</a>'
-BOUTON_404 = 'bouton bouton-or'
+ANCRES_ACCUEIL = ('#deco', '#realisations', '#contact', '#commande', '#pour-qui', '#faq')
+ETIQUETTE = 'etiquette-mono'
+CTA = '<a class="bouton bouton-jaune" href="tel:+33610627728">Appeler : 06 10 62 77 28</a>'
+BOUTON_404 = 'bouton bouton-jaune'
 
 FAQ_PERSO = [
     ('Que peut-on personnaliser chez MCJ Création ?', 'Des t-shirts, sweats, maillots, gilets et casquettes (flocage et sublimation), des objets en bois, verre ou métal (impression UV), et des pièces cousues main comme les coussins, chemins de table ou chaussons.'),
