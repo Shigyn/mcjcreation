@@ -22,7 +22,7 @@ FAQ_CREA = [
     ('Est-ce que ça fait un bon cadeau ?', 'C’est même fait pour ça : chaque pièce est unique, et un stylo ou une figurine en résine se glisse facilement sous le sapin.'),
 ]
 FAQ_RESTO = [
-    ('Qu’est-ce qu’une carte de réservation originale ?', 'Une carte « Réservé » posée sur la table, créée au nom et aux couleurs du restaurant au lieu d’un modèle standard : elle fait partie de la décoration.'),
+    ('Qu’est-ce qu’une carte de réservation originale ?', 'Une carte « Réservé » dessinée à la main (une grenouille, une chouette, un toucan…) au lieu d’un modèle standard : elle fait partie de la décoration et fait sourire les clients.'),
     ('Peut-on commander pour tout le restaurant ?', 'Oui, en petite ou en grande série. Un modèle vous est proposé avant de lancer la fabrication.'),
     ('Dans quel secteur ?', 'Christelle est aux Pennes-Mirabeau et travaille avec les restaurants des Bouches-du-Rhône. Pour plus loin, écrivez-lui.'),
 ]

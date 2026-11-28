@@ -252,3 +252,9 @@ a { color: inherit; }
 @media (max-width: 820px) { .idees { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .idees { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .goutte-tombe, .bulles { display: none; } .carte::before { animation: none !important; } }
+
+/* Cartes de reservation : la vraie photo */
+.cartes-resa { margin: 0; position: relative; justify-self: center; max-width: 440px; }
+.cartes-resa img { border-radius: 24px; box-shadow: 0 34px 60px -34px rgba(11, 74, 72, .6); transform: rotate(-2deg); transition: transform .4s; }
+.cartes-resa:hover img { transform: rotate(0deg) scale(1.02); }
+.cartes-resa figcaption { position: absolute; right: -6px; bottom: -18px; transform: rotate(-4deg); background: var(--eau); padding: 4px 12px; border-radius: 999px; }
